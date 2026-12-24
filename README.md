@@ -91,4 +91,4 @@ The first version, written in December 2022, ran LazyPredict once per dataset an
 | 240 duplicated wines and 64 leaked test rows, not noticed | Measured, removed, and their effect shown |
 | "Tuning can change the performance drastically", asserted | Tested with nested cross-validation: true for one model in four |
 | Two notebooks without conclusions | One notebook with findings, recommendations and limits |
-| No list of dependencies, and LazyPredict pinned nowhere | A lockfile, tested helpers, CI that runs the notebook, monthly dependency updates |
+| No list of dependencies, and LazyPredict pinned nowhere | A lockfile, tested helpers, CI that runs the notebook |
