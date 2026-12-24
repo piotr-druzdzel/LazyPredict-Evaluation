@@ -92,3 +92,7 @@ The first version, written in December 2022, ran LazyPredict once per dataset an
 | "Tuning can change the performance drastically", asserted | Tested with nested cross-validation: true for one model in four |
 | Two notebooks without conclusions | One notebook with findings, recommendations and limits |
 | No list of dependencies, and LazyPredict pinned nowhere | A lockfile, tested helpers, CI that runs the notebook |
+
+## License
+
+The code is available under the MIT licence, see [`LICENSE`](LICENSE). The two datasets in [`data/`](data) are not covered by it; they keep the terms of their sources, listed under [Data](#data).
