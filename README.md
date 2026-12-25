@@ -21,7 +21,7 @@ On the drug dataset (200 patients, five drugs), six of 23 models reach 100% accu
 
 ![Dumbbell chart: mean R² over 20 splits with and without duplicates; every top model loses between 0.10 and 0.13.](images/duplicates.png)
 
-The red-wine dataset contains 240 exact duplicates among its 1,599 rows. In the split of the original project, 64 of the 320 test wines have an identical twin in the training data. Without the duplicates every top model loses 0.10 to 0.13 of R²: about a quarter of each score came from wines the model had already seen. The original leaderboard's winner, ExtraTrees at R² 0.55, also had a lucky split. Over 20 random splits it averages 0.50 with the duplicates and 0.38 without.
+The red-wine dataset contains 240 exact duplicates among its 1,599 rows. In a single 80/20 split, 64 of the 320 test wines have an identical twin in the training data. Without the duplicates every top model loses 0.10 to 0.13 of R²: about a quarter of each score came from wines the model had already seen. That split's winner, ExtraTrees at R² 0.55, also had a lucky split. Over 20 random splits it averages 0.50 with the duplicates and 0.38 without.
 
 ### 3. The winner depends on the split
 
@@ -33,7 +33,7 @@ The same data, the same tool, only the random split changes. With the duplicates
 
 ![Dumbbell chart: default against tuned R² under nested cross-validation; gradient boosting gains 0.061, the others 0.003 to 0.013.](images/tuning.png)
 
-The original README said that hyperparameter tuning "can change the performance drastically". Tested honestly, with nested cross-validation so that no score is measured on data the tuning has seen, the result is mixed:
+It is often said that hyperparameter tuning "can change the performance drastically". Tested honestly, with nested cross-validation so that no score is measured on data the tuning has seen, the result is mixed:
 
 - **Gradient boosting** gains 0.06 and moves from last to third. Its defaults do not suit this small dataset.
 - **The forests and the support-vector model** gain between 0.003 and 0.013, far less than the noise between splits. Their defaults are already good.
@@ -49,7 +49,7 @@ After tuning, the four models end up within 0.03 of each other.
 ## Limits
 
 - Both datasets are small and well known. On a large dataset the spread between splits shrinks, and a single leaderboard says more.
-- Wine quality is an ordinal rating from 3 to 8. It is treated as a number here, as in the original project.
+- Wine quality is an ordinal rating from 3 to 8. It is treated as a number here.
 - The tuning budget is small: 15 candidates per model.
 - LightGBM is left out. Its macOS build needs a system library (OpenMP), and leaving it out keeps the set of models identical on every machine. XGBoost, CatBoost and scikit-learn's gradient boosting cover the same family.
 
@@ -79,19 +79,6 @@ images/                        the charts above, written by the notebook
 
 - `data/Regression/wine-data.csv`: the red-wine part of the [Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality) dataset (Cortez et al., 2009), from the UCI Machine Learning Repository.
 - `data/Classification/drug-data.csv`: the small "drug200" teaching dataset that circulates on Kaggle. Its perfect separability suggests it was generated from rules.
-
-## What changed since the 2022 version
-
-The first version, written in December 2022, ran LazyPredict once per dataset and printed the leaderboards. A review four years later found:
-
-| 2022 | Now |
-|:---|:---|
-| One split per dataset, and the ranking read as a result | Twenty splits, every score with its spread, and the number of wins per model |
-| Six models at 100% on 40 test rows, not questioned | A confidence interval, and the rule behind the data |
-| 240 duplicated wines and 64 leaked test rows, not noticed | Measured, removed, and their effect shown |
-| "Tuning can change the performance drastically", asserted | Tested with nested cross-validation: true for one model in four |
-| Two notebooks without conclusions | One notebook with findings, recommendations and limits |
-| No list of dependencies, and LazyPredict pinned nowhere | A lockfile, tested helpers, CI that runs the notebook |
 
 ## License
 
